@@ -45,6 +45,7 @@ export default function setupElementEvents() {
   EventHandler.delegate(container, 'mouseover mouseout', '.jvm-element', function (event) {
     const data = parseEvent(map, this, true)
     const { showTooltip } = map.params
+    const isRegion = data.type === 'region'
 
     if (event.type === 'mouseover') {
       data.element.hover(true)
@@ -56,12 +57,17 @@ export default function setupElementEvents() {
           map._tooltip.show()
         }
       }
+
+      // Emitted after the tooltip, so `preventDefault()` here doesn't hide it
+      map._emit(isRegion ? Events.onRegionOver : Events.onMarkerOver, [event, data.code])
     } else {
       data.element.hover(false)
 
       if (showTooltip) {
         map._tooltip.hide()
       }
+
+      map._emit(isRegion ? Events.onRegionOut : Events.onMarkerOut, [event, data.code])
     }
   })
 
