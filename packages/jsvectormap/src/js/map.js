@@ -79,16 +79,12 @@ class Map {
     // Update size
     this.updateSize()
 
-    // Lines group must be created before markers
-    // Otherwise the lines will be drawn on top of the markers.
-    if (options.lines) {
-      this._linesGroup = this.canvas.createGroup(LINES_GROUP_ID)
-    }
-
-    if (options.markers) {
-      this._markersGroup = this.canvas.createGroup(MARKERS_GROUP_ID)
-      this._markerLabelsGroup = this.canvas.createGroup(MARKERS_LABELS_GROUP_ID)
-    }
+    // Always create these groups, even without `markers` or `lines` options.
+    // Otherwise `addMarkers` and `addLines` put elements in the regions group,
+    // which is already zoomed, so they get zoomed twice and land in the wrong place.
+    this._linesGroup = this.canvas.createGroup(LINES_GROUP_ID)
+    this._markersGroup = this.canvas.createGroup(MARKERS_GROUP_ID)
+    this._markerLabelsGroup = this.canvas.createGroup(MARKERS_LABELS_GROUP_ID)
 
     // Create markers
     this._createMarkers(options.markers)
