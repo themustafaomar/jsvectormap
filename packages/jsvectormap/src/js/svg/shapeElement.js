@@ -1,6 +1,17 @@
 import { merge } from '../util/index'
 import SVGElement from './baseElement'
 
+// Merge a style state into `attrs`, skipping `null` values so they keep the value
+// from earlier states, e.g. `selected: { fill: null }` keeps a region's series color
+// instead of the default selected fill.
+const mergeStyle = (attrs, style) => {
+  for (const key in style) {
+    if (style[key] !== null && style[key] !== undefined) {
+      attrs[key] = style[key]
+    }
+  }
+}
+
 class SVGShapeElement extends SVGElement {
   constructor(name, config, style = {}) {
     super(name, config)
@@ -26,18 +37,18 @@ class SVGShapeElement extends SVGElement {
   updateStyle() {
     const attrs = {}
 
-    merge(attrs, this.style.initial)
-    merge(attrs, this.style.current)
+    mergeStyle(attrs, this.style.initial)
+    mergeStyle(attrs, this.style.current)
 
     if (this.isHovered) {
-      merge(attrs, this.style.hover)
+      mergeStyle(attrs, this.style.hover)
     }
 
     if (this.isSelected) {
-      merge(attrs, this.style.selected)
+      mergeStyle(attrs, this.style.selected)
 
       if (this.isHovered) {
-        merge(attrs, this.style.selectedHover)
+        mergeStyle(attrs, this.style.selectedHover)
       }
     }
 
