@@ -33,6 +33,11 @@ export default function setupContainerEvents() {
 
   if (this.params.zoomOnScroll) {
     EventHandler.on(this.container, 'wheel', event => {
+      // Let the page scroll unless Ctrl/Cmd is held
+      if (map.params.zoomOnScrollWithKey && !event.ctrlKey && !event.metaKey) {
+        return
+      }
+
       const deltaY = (((event.deltaY || -event.wheelDelta || event.detail) >> 10) || 1) * 75
       const rect = this.container.getBoundingClientRect()
       const offsetX = event.pageX - rect.left - window.scrollX

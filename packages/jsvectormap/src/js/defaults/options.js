@@ -5,6 +5,7 @@ export default {
   zoomButtons: true,
   zoomOnScroll: true,
   zoomOnScrollSpeed: 3,
+  zoomOnScrollWithKey: false,
   zoomMax: 12,
   zoomMin: 1,
   zoomAnimate: true,
