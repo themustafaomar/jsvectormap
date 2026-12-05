@@ -7,6 +7,10 @@ class SVGCanvasElement extends SVGElement {
   constructor(container) {
     super('svg') // Create svg element for holding the whole map
 
+    // Inline SVGs leave a small gap below them, which makes a container
+    // without a fixed height grow each time the map is resized.
+    this.node.style.display = 'block'
+
     this._container = container
 
     // Create the defs element

@@ -79,6 +79,13 @@ class Map {
     // Update size
     this.updateSize()
 
+    // Resize the map whenever its container changes size, e.g. when the window
+    // is resized or the container becomes visible inside a tab or modal.
+    if (window.ResizeObserver) {
+      this._resizeObserver = new ResizeObserver(() => this.updateSize())
+      this._resizeObserver.observe(this.container)
+    }
+
     // Always create these groups, even without `markers` or `lines` options.
     // Otherwise `addMarkers` and `addLines` put elements in the regions group,
     // which is already zoomed, so they get zoomed twice and land in the wrong place.
@@ -287,6 +294,11 @@ class Map {
   destroy(destroyInstance = true) {
     // Remove event registry
     EventHandler.flush()
+
+    // Stop watching the container's size
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect()
+    }
 
     // Remove tooltip from DOM and memory
     this._tooltip.dispose()
