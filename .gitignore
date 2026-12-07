@@ -1,2 +1,7 @@
 node_modules
 packages/*/dist
+
+docs/*
+docs/.*
+!docs/documentation
+!docs/examples
