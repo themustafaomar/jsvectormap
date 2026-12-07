@@ -5,10 +5,9 @@
     "library:dev": "pnpm --filter=jsvectormap dev",
     "library:build": "pnpm --filter=jsvectormap build",
     "maps:build": "pnpm run --filter=jsvectormap-maps build",
-    "docs:dev": "pnpm run --filter=docs dev"
+    "docs:dev": "pnpm --dir docs dev"
   },
   "workspaces": [
-    "docs",
     "packages/*"
   ],
   "devDependencies": {
@@ -16,13 +15,12 @@
     "@babel/preset-env": "^7.29.17",
     "@rollup/plugin-babel": "^5.3.1",
     "@rollup/plugin-node-resolve": "^13.3.0",
+    "@rollup/plugin-terser": "^1.1.0",
     "autoprefixer": "^10.7.1",
-    "babel-loader": "^8.4.1",
-    "glob": "^10.5.0",
+    "glob": "^15.0.2",
     "postcss": "^8.5.34",
     "rollup": "^2.80.0",
     "rollup-plugin-scss": "^3.0.0",
-    "rollup-plugin-terser": "^7.0.2",
     "sass": "^1.108.2"
   }
 }
