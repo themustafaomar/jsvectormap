@@ -1,7 +1,5 @@
-import Map from '../map'
-
 export default function getMarkerPosition({ coords }) {
-  if (Map.maps[this.params.map].projection) {
+  if (this._mapData.projection) {
     return this.coordsToPoint(...coords)
   }
 
