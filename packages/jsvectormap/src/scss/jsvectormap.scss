@@ -1,43 +1,44 @@
-@import './variables';
+@forward './variables';
+@use './variables';
 
 :root {
-  --jvm-border-color: #{$border-color};
-  --jvm-box-shadow: #{$box-shadow};
+  --jvm-border-color: #{variables.$border-color};
+  --jvm-box-shadow: #{variables.$box-shadow};
 
   // Tooltip
-  --jvm-tooltip-font-size: #{$tooltip-font-size};
-  --jvm-tooltip-bg-color: #{$tooltip-bg-color};
-  --jvm-tooltip-color: #{$tooltip-color};
-  --jvm-tooltip-padding: #{$tooltip-padding};
+  --jvm-tooltip-font-size: #{variables.$tooltip-font-size};
+  --jvm-tooltip-bg-color: #{variables.$tooltip-bg-color};
+  --jvm-tooltip-color: #{variables.$tooltip-color};
+  --jvm-tooltip-padding: #{variables.$tooltip-padding};
   --jvm-tooltip-shadow: var(--jvm-box-shadow);
-  --jvm-tooltip-radius: #{$tooltip-radius};
+  --jvm-tooltip-radius: #{variables.$tooltip-radius};
 
   // Zoom buttons
-  --jvm-zoom-btn-bg-color: #{$zoom-btn-bg-color};
-  --jvm-zoom-btn-color: #{$zoom-btn-color};
-  --jvm-zoom-btn-size: #{$zoom-btn-size};
-  --jvm-zoom-btn-radius: #{$zoom-btn-radius};
+  --jvm-zoom-btn-bg-color: #{variables.$zoom-btn-bg-color};
+  --jvm-zoom-btn-color: #{variables.$zoom-btn-color};
+  --jvm-zoom-btn-size: #{variables.$zoom-btn-size};
+  --jvm-zoom-btn-radius: #{variables.$zoom-btn-radius};
 
   // Series
-  --jvm-series-container-right: #{$series-container-right};
+  --jvm-series-container-right: #{variables.$series-container-right};
 
   // Legends
-  --jvm-legend-bg-color: #{$legend-bg-color};
-  --jvm-legend-radius: #{$legend-radius};
-  --jvm-legend-margin-left: #{$legend-margin-left};
-  --jvm-legend-padding: #{$legend-padding};
+  --jvm-legend-bg-color: #{variables.$legend-bg-color};
+  --jvm-legend-radius: #{variables.$legend-radius};
+  --jvm-legend-margin-left: #{variables.$legend-margin-left};
+  --jvm-legend-padding: #{variables.$legend-padding};
 
   // Legend title
-  --jvm-legend-title-padding-bottom: #{$legend-title-padding-bottom};
-  --jvm-legend-title-margin-bottom: #{$legend-title-margin-bottom};
+  --jvm-legend-title-padding-bottom: #{variables.$legend-title-padding-bottom};
+  --jvm-legend-title-margin-bottom: #{variables.$legend-title-margin-bottom};
 
   // Legend ticks
-  --jvm-legend-tick-margin-top: #{$legend-tick-margin-top};
-  --jvm-legend-tick-sample-radius: #{$legend-tick-sample-radius};
-  --jvm-legend-tick-sample-height: #{$legend-tick-sample-height};
-  --jvm-legend-tick-sample-width: #{$legend-tick-sample-width};
-  --jvm-legend-tick-text-font-size: #{$legend-tick-text-font-size};
-  --jvm-legend-tick-text-margin-top: #{$legend-tick-text-margin-top};
+  --jvm-legend-tick-margin-top: #{variables.$legend-tick-margin-top};
+  --jvm-legend-tick-sample-radius: #{variables.$legend-tick-sample-radius};
+  --jvm-legend-tick-sample-height: #{variables.$legend-tick-sample-height};
+  --jvm-legend-tick-sample-width: #{variables.$legend-tick-sample-width};
+  --jvm-legend-tick-text-font-size: #{variables.$legend-tick-text-font-size};
+  --jvm-legend-tick-text-margin-top: #{variables.$legend-tick-text-margin-top};
 }
 
 // Global resets

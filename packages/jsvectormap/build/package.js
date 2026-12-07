@@ -10,9 +10,10 @@ const LIBRARY_NAME = 'jsVectorMap'
 
 function scssOptions(filename, outputStyle = 'expanded') {
   return {
-    processor: css => postcss([ autoprefixer ]).process(css).then(result => result.css),
+    processor: css => postcss([ autoprefixer ]).process(css, { from: undefined }).then(result => result.css),
     output: `dist/${filename}.css`,
     outputStyle,
+    silenceDeprecations: ['legacy-js-api'],
   }
 }
 

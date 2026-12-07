@@ -1,8 +1,7 @@
-import Map from '../map'
 import Proj from '../projection'
 
 export default function coordsToPoint(lat, lng) {
-  const projection = Map.maps[this.params.map].projection
+  const projection = this._mapData.projection
   let { x, y } = Proj[projection.type](lat, lng, projection.centralMeridian)
   let inset = this.getInsetForPoint(x, y)
 

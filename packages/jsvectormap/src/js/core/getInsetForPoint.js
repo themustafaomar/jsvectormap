@@ -1,7 +1,5 @@
-import Map from '../map'
-
 export default function getInsetForPoint(x, y) {
-  const insets = Map.maps[this.params.map].insets
+  const insets = this._mapData.insets
 
   for (let index = 0; index < insets.length; index++) {
     const [start, end] = insets[index].bbox

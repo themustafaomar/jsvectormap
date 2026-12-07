@@ -17,9 +17,10 @@ export default {
       babelHelpers: 'bundled',
     }),
     scss({
-      processor: css => postcss([ autoprefixer ]).process(css).then(result => result.css),
+      processor: css => postcss([ autoprefixer ]).process(css, { from: undefined }).then(result => result.css),
       output: 'dist/jsvectormap.css',
       outputStyle: 'expanded',
+      silenceDeprecations: ['legacy-js-api'],
     }),
   ]
 }
