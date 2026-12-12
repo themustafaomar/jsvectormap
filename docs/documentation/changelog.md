@@ -5,7 +5,16 @@ metadata:
   description: Discover all the release notes for the Jsvectormap.
 ---
 
-## v1.7.0 (latest)
+## v1.7.1 (latest)
+
+- fix(eventHandler): use event uid key to delete registry entry in off() [#210](https://github.com/themustafaomar/jsvectormap/pull/210) ([683519b](https://github.com/themustafaomar/jsvectormap/commit/683519ba258ba13271dd3ac2ca3241659c1c836e))
+- fix(markers): prevent misplaced markers and lines added later [#213](https://github.com/themustafaomar/jsvectormap/pull/213) ([2cc0acb](https://github.com/themustafaomar/jsvectormap/commit/2cc0acb37c5ca0ee9cca1aeaef57aec12be6a1cc))
+- feat(map): auto resize when the container size changes [#214](https://github.com/themustafaomar/jsvectormap/pull/214) ([6c41de5](https://github.com/themustafaomar/jsvectormap/commit/6c41de59a7a8c25c60869c477f4306bdba09feaa))
+- fix(regions): allow null to keep color when selected [#215](https://github.com/themustafaomar/jsvectormap/pull/215) ([0b35204](https://github.com/themustafaomar/jsvectormap/commit/0b35204388042df074d29ae5f51f40576f882e7a))
+- feat(events): add region and marker hover events [#216](https://github.com/themustafaomar/jsvectormap/pull/216) ([2a16237](https://github.com/themustafaomar/jsvectormap/commit/2a1623714db0320f5ec22b7f35544049715fa956))
+- feat(zoom): require ctrl/cmd to zoom on scroll [#217](https://github.com/themustafaomar/jsvectormap/pull/217) ([c6269ed](https://github.com/themustafaomar/jsvectormap/commit/c6269ed701b33b1b3b4c09fb6e5a907546de7005))
+
+## v1.7.0
 
 - feat(maps): add Brazil map ([#160](https://github.com/themustafaomar/jsvectormap/pull/160)) ([f13156c](https://github.com/themustafaomar/jsvectormap/commit/f13156c6310e9cff2a7061eac015391ebef1dda9))
 - feat: add setSelectedMarkers and fix element events ([#162](https://github.com/themustafaomar/jsvectormap/pull/162) ([fa3208b](https://github.com/themustafaomar/jsvectormap/commit/fa3208b939e86bcc56382e2c9e6d7d21bfc2d392)))
@@ -21,7 +30,11 @@ metadata:
 - fix: panning to scroll on mobile devices #171 ([#183](https://github.com/themustafaomar/jsvectormap/pull/183)) ([3083525](https://github.com/themustafaomar/jsvectormap/commit/308352526567e301c22466229ee03ea4d3fbe540))
 - refactor: missing using zoomInOption variable at [#182](https://github.com/themustafaomar/jsvectormap/pull/182) ([c2ef7e7](https://github.com/themustafaomar/jsvectormap/commit/c2ef7e76861999bab8326f66d35a2b715bc9d7fc))
 - fix: tooltip might be undefined see [#126](https://github.com/themustafaomar/jsvectormap/issues/126) [#179](https://github.com/themustafaomar/jsvectormap/issues/179) ([#186](https://github.com/themustafaomar/jsvectormap/pull/186)) ([c2cfb10](https://github.com/themustafaomar/jsvectormap/commit/c2cfb1058b9b221cfa5108931f34c4859046187a))
- 
+- refactor: use css variables to override style [#191](https://github.com/themustafaomar/jsvectormap/pull/191) ([bb1581e](https://github.com/themustafaomar/jsvectormap/commit/bb1581ef6b4b6a54d554dce43d65c83320b4e1cb))
+- fix(tooltip): internal text overrides text from listeners [#192](https://github.com/themustafaomar/jsvectormap/pull/192) ([82dbea0](https://github.com/themustafaomar/jsvectormap/commit/82dbea08a34346a83cf9364f5e365612a4fa2166))
+- revert: revert old lineStyle config to maintain compatibility [#194](https://github.com/themustafaomar/jsvectormap/pull/194) ([7f331be](https://github.com/themustafaomar/jsvectormap/commit/7f331be1508996ea1702dc310863fbfd18054a1a))
+- fix(lines): curves distorted when it's zero value [#195](https://github.com/themustafaomar/jsvectormap/pull/191) ([70ad831](https://github.com/themustafaomar/jsvectormap/commit/70ad831b58aea0fc6764ddd87a10363fa404b45b))
+- refactor: enhance style and drop unwanted props [#197](https://github.com/themustafaomar/jsvectormap/pull/197) ([df12f2f](https://github.com/themustafaomar/jsvectormap/commit/df12f2f92d54dc904e65793b5ca782e6bddbaa59))
 
 ## v1.6.0
 

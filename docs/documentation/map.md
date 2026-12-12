@@ -15,6 +15,7 @@ The map section provides detailed information about the options and methods you 
 | `zoomButtons` | Show zoom buttons | `Boolean` | `true` |
 | `zoomOnScroll` | Zoom the map when wheeling | `Boolean` | `true` |
 | `zoomOnScrollSpeed` | The scroll speed when wheeling | `Number` | `3` |
+| `zoomOnScrollWithKey` | Only zoom when wheeling while holding Ctrl/Cmd, otherwise the page scrolls normally. Requires `zoomOnScroll` to be enabled | `Boolean` | `false` |
 | `zoomMax` | Maximum map zoom | `Number` | `12` |
 | `zoomMin` | Minimum map zoom | `Number` | `1` |
 | `zoomAnimate` | Animate when zomming the map | `Boolean` | `true` |
@@ -88,16 +89,14 @@ document.querySelector('button').addEventListener('click', () => {
 
 ### updateSize()
 
-Update the size of the map, useful when resizing the window
+Update the size of the map to fit its container.
+
+The map already calls it whenever its container changes size, including when the window is resized or a hidden container becomes visible (tabs, modals, etc.), so you rarely need to call it yourself.
 
 ```js
-const map = new jsVectorMap({
-  onLoaded(map) {
-    window.addEventListener('resize', () => {
-      map.updateSize()
-    })
-  }
-})
+const map = new jsVectorMap({})
+
+map.updateSize()
 ```
 
 ### extend()

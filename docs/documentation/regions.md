@@ -42,6 +42,16 @@ const map = new jsVectorMap({
 })
 ```
 
+Set a property to `null` to leave it unchanged in that state. For example, to keep the region's own color (from `series` or `visualizeData`) when it's selected and only add a border, instead of the default selected fill:
+
+```js
+const map = new jsVectorMap({
+  regionStyle: {
+    selected: { fill: null, stroke: '#111', strokeWidth: 1 },
+  },
+})
+```
+
 ### Selected Regions
 
 You may want to pre-select certain regions with custom styles to make them stand out, similar to what we did with markers.

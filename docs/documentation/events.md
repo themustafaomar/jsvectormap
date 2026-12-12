@@ -31,6 +31,26 @@ Below is a list of available events you can listen for in the map.
 - **Description**: Triggered when a marker is clicked, enabling you to handle interactions with specific markers.
 - **Params**: (event: [PointerEvent](https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent), markerIndex: `Number`)
 
+### onRegionOver()
+
+- **Description**: Triggered when the mouse moves over a region or its label.
+- **Params**: (event: [MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent), code: `String`)
+
+### onRegionOut()
+
+- **Description**: Triggered when the mouse moves out of a region or its label.
+- **Params**: (event: [MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent), code: `String`)
+
+### onMarkerOver()
+
+- **Description**: Triggered when the mouse moves over a marker or its label.
+- **Params**: (event: [MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent), index: `String`)
+
+### onMarkerOut()
+
+- **Description**: Triggered when the mouse moves out of a marker or its label.
+- **Params**: (event: [MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent), index: `String`)
+
 ### onRegionSelected()
 
 - **Description**: Triggered when a region is selected, allowing you to handle the selection state of regions.
