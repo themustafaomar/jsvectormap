@@ -1,6 +1,6 @@
 {
   "name": "jsvectormap",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "A lightweight Javascript library for creating interactive maps",
   "main": "dist/jsvectormap.min.js",
   "jsdelivr": "dist/jsvectormap.min.js",
